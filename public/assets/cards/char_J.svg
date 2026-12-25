@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380">
+  <defs>
+    <radialGradient id="bgSpot" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="55%" stop-color="#0f1e47"/>
+      <stop offset="100%" stop-color="#060b1a"/>
+    </radialGradient>
+    <radialGradient id="bokeh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.75"/>
+      <stop offset="60%" stop-color="#60a5fa" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0b8"/>
+      <stop offset="35%" stop-color="#e3b24c"/>
+      <stop offset="75%" stop-color="#b57d24"/>
+      <stop offset="100%" stop-color="#70490f"/>
+    </linearGradient>
+    <linearGradient id="amberLiq" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="45%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#f6d1a8"/>
+      <stop offset="55%" stop-color="#d89d6a"/>
+      <stop offset="100%" stop-color="#8c542c"/>
+    </linearGradient>
+    <linearGradient id="suitDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3a2a20"/>
+      <stop offset="55%" stop-color="#1c1410"/>
+      <stop offset="100%" stop-color="#0b0806"/>
+    </linearGradient>
+    <linearGradient id="suitCrimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b91c1c"/>
+      <stop offset="55%" stop-color="#7f1d1d"/>
+      <stop offset="100%" stop-color="#350808"/>
+    </linearGradient>
+    <linearGradient id="glassShine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0.28"/>
+    </linearGradient>
+    <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="bottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d0805" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0d0805" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Moody Bar Spotlight Backdrop -->
+  <rect width="400" height="380" fill="url(#bgSpot)"/>
+
+  <!-- Vintage Sunburst Rays -->
+  <g transform="translate(200,155)" opacity="0.14" fill="#fde68a">
+    <polygon points="0,0 -22,-220 22,-220"/>
+    <polygon points="0,0 110,-210 150,-180"/>
+    <polygon points="0,0 -110,-210 -150,-180"/>
+    <polygon points="0,0 230,-95 230,-45"/>
+    <polygon points="0,0 -230,-95 -230,-45"/>
+    <polygon points="0,0 230,55 215,105"/>
+    <polygon points="0,0 -230,55 -215,105"/>
+  </g>
+
+  <!-- Warm Bar Bokeh Lights -->
+  <circle cx="62" cy="72" r="38" fill="url(#bokeh)"/>
+  <circle cx="338" cy="64" r="44" fill="url(#bokeh)"/>
+  <circle cx="315" cy="172" r="24" fill="url(#bokeh)"/>
+  <circle cx="88" cy="184" r="26" fill="url(#bokeh)"/>
+  <circle cx="200" cy="48" r="52" fill="url(#bokeh)" opacity="0.5"/>
+
+  <!-- Art-Deco Arch Frame -->
+  <path d="M22 360 L22 105 Q22 22 105 22 L295 22 Q378 22 378 105 L378 360" fill="none" stroke="url(#gold)" stroke-width="1.6" opacity="0.42"/>
+  <path d="M30 360 L30 110 Q30 30 110 30 L290 30 Q370 30 370 110 L370 360" fill="none" stroke="#fde68a" stroke-width="0.7" opacity="0.24"/>
+
+  <!-- Character Scene -->
+  
+    <g transform="translate(192,238) scale(1.16)">
+    <!-- Rim-light aura behind shoulders -->
+    <path d="M-92 145 C-88 68 -50 44 0 44 C50 44 88 68 92 145 Z" fill="none" stroke="#fde68a" stroke-width="4" opacity="0.35"/>
+    <!-- Coat & Broad Shoulders -->
+    <path d="M-90 145 C-86 70 -50 46 0 46 C50 46 86 70 90 145 Z" fill="url(#suitDark)" stroke="#080504" stroke-width="4"/>
+    <!-- Crisp Shirt V & Tie -->
+    <polygon points="-24,48 0,104 24,48" fill="#f5ead6" stroke="#080504" stroke-width="3"/>
+    <polygon points="-7,62 7,62 11,106 0,118 -11,106" fill="#2563eb" stroke="#080504" stroke-width="2.5"/>
+    <polygon points="-8,52 8,52 6,64 -6,64" fill="#2563eb" stroke="#080504" stroke-width="2"/>
+    <!-- Jacket Lapels -->
+    <polygon points="-24,48 -46,84 -24,96 -14,88 -22,74" fill="#17110d" stroke="url(#gold)" stroke-width="2.2"/>
+    <polygon points="24,48 46,84 24,96 14,88 22,74" fill="#17110d" stroke="url(#gold)" stroke-width="2.2"/>
+    <!-- Pocket Square -->
+    <polygon points="34,98 54,94 48,108" fill="url(#gold)" stroke="#080504" stroke-width="1.8"/>
+
+    <!-- Neck & Shadow -->
+    <rect x="-16" y="22" width="32" height="34" rx="8" fill="url(#skin)" stroke="#080504" stroke-width="3.2"/>
+    <path d="M-15 32 Q0 44 15 32 L15 24 L-15 24 Z" fill="#6b3d1e" opacity="0.55"/>
+
+    <!-- Ears -->
+    <ellipse cx="-44" cy="-8" rx="9" ry="14" fill="url(#skin)" stroke="#080504" stroke-width="3"/>
+    <ellipse cx="44" cy="-8" rx="9" ry="14" fill="url(#skin)" stroke="#080504" stroke-width="3"/>
+
+    <!-- Sculpted Face / Jawline -->
+    <path d="M-42 -24 C-44 -60 -24 -72 0 -72 C24 -72 44 -60 42 -24 C42 8 28 32 0 36 C-28 32 -42 8 -42 -24 Z" fill="url(#skin)" stroke="#080504" stroke-width="3.8"/>
+    <!-- Noir Half-Face Rim Shadow -->
+    <path d="M8 -68 C32 -62 43 -46 42 -24 C42 8 28 32 0 36 C16 24 24 4 22 -24 C21 -46 16 -60 8 -68 Z" fill="#5c3114" opacity="0.28"/>
+
+    <!-- Styled Pompadour / Retro Hair -->
+    <path d="M-45 -16 C-52 -66 -26 -88 10 -84 C42 -80 56 -56 46 -14 C36 -44 16 -54 -10 -52 C-28 -50 -38 -36 -45 -16 Z" fill="#140e0a" stroke="#080504" stroke-width="3.5"/>
+    <path d="M-30 -62 Q4 -74 30 -56" fill="none" stroke="#fde68a" stroke-width="2" opacity="0.35" stroke-linecap="round"/>
+
+    
+
+    <!-- Eyes or Gold-Rimmed Aviators -->
+    
+      <path d="M-37 -24 Q-20 -31 -4 -22 L-6 -4 Q-22 4 -35 -6 Z" fill="#0d0907" stroke="url(#gold)" stroke-width="3"/>
+      <path d="M37 -24 Q20 -31 4 -22 L6 -4 Q22 4 35 -6 Z" fill="#0d0907" stroke="url(#gold)" stroke-width="3"/>
+      <path d="M-5 -21 Q0 -25 5 -21" fill="none" stroke="url(#gold)" stroke-width="3"/>
+      <line x1="-30" y1="-20" x2="-18" y2="-8" stroke="#fde68a" stroke-width="2.5" opacity="0.65" stroke-linecap="round"/>
+      <line x1="12" y1="-20" x2="24" y2="-8" stroke="#fde68a" stroke-width="2.5" opacity="0.65" stroke-linecap="round"/>
+    
+
+    <!-- Nose -->
+    <path d="M0 -14 L-4 2 L4 3" fill="none" stroke="#7c4722" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    
+
+    
+    <path d="M-24 12 C-14 2 -4 4 0 10 C4 4 14 2 24 12 C16 20 6 18 0 14 C-6 18 -16 20 -24 12 Z" fill="#140e0a" stroke="#080504" stroke-width="1.8"/>
+
+    <path d="M-13 20 Q0 30 13 20" fill="none" stroke="#140d08" stroke-width="3.2" stroke-linecap="round"/>
+
+    
+
+    
+      <path d="M62 78 Q64 26 40 4" fill="none" stroke="url(#skin)" stroke-width="18" stroke-linecap="round"/>
+      <path d="M62 78 Q64 26 40 4" fill="none" stroke="#080504" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="35" cy="2" r="11" fill="url(#skin)" stroke="#080504" stroke-width="3"/>
+      <circle cx="35" cy="2" r="20" fill="none" stroke="url(#gold)" stroke-width="2.5" stroke-dasharray="5 4" filter="url(#glowSoft)"/>
+    
+  </g>
+    <path transform="translate(258,194) scale(0.9)" d="M0,-14 L3,-3 L14,0 L3,3 L0,14 L-3,3 L-14,0 L-3,-3 Z" fill="#fef08a" filter="url(#glowSoft)"/>
+  
+
+  <!-- Dramatic Vignette Floor Fade -->
+  <rect x="0" y="305" width="400" height="75" fill="url(#bottomFade)"/>
+  <!-- Floating Gold Dust -->
+  <g fill="#fde68a" opacity="0.75">
+    <circle cx="52" cy="128" r="2"/><circle cx="348" cy="112" r="2.2"/>
+    <circle cx="122" cy="54" r="1.8"/><circle cx="282" cy="48" r="2"/>
+    <circle cx="362" cy="238" r="1.7"/><circle cx="42" cy="245" r="1.8"/>
+  </g>
+</svg>

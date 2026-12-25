@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380">
+  <defs>
+    <radialGradient id="spot" cx="50%" cy="36%" r="72%">
+      <stop offset="0%" stop-color="#065f46"/>
+      <stop offset="56%" stop-color="#07261e"/>
+      <stop offset="100%" stop-color="#04100d"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0b8"/>
+      <stop offset="50%" stop-color="#d4a03e"/>
+      <stop offset="100%" stop-color="#784f12"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="fade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090607" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#090607" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="380" fill="url(#spot)"/>
+  <circle cx="200" cy="118" r="78" fill="#fef3c7" opacity="0.12" filter="url(#glow)"/>
+  <path d="M22 360 L22 100 Q22 22 100 22 L300 22 Q378 22 378 100 L378 360" fill="none" stroke="url(#gold)" stroke-width="1.6" opacity="0.45"/>
+  <g fill="#34d399" opacity="0.55">
+    <circle cx="64" cy="74" r="2.2"/><circle cx="336" cy="82" r="2"/><circle cx="92" cy="162" r="1.6"/><circle cx="312" cy="154" r="1.8"/>
+  </g>
+  
+    <!-- Witch Hat Silhouette -->
+    <path d="M110 112 L200 26 L290 112 Z" fill="#14111a" stroke="url(#gold)" stroke-width="3.5" stroke-linejoin="round"/>
+    <ellipse cx="200" cy="112" rx="116" ry="18" fill="#14111a" stroke="url(#gold)" stroke-width="3.5"/>
+    <!-- Two Glowing Potions: Emerald Heal & Crimson Poison -->
+    <g transform="translate(132,252)" filter="url(#glow)">
+      <rect x="-12" y="-70" width="24" height="24" rx="4" fill="#d4a03e" stroke="#080504" stroke-width="3"/>
+      <circle r="48" fill="#065f46" stroke="url(#gold)" stroke-width="4"/>
+      <path d="M-38 8 A40 40 0 0 0 38 8 Z" fill="#34d399"/>
+      <circle cx="-12" cy="-10" r="6" fill="#a7f3d0" opacity="0.7"/>
+    </g>
+    <g transform="translate(268,252)" filter="url(#glow)">
+      <rect x="-12" y="-70" width="24" height="24" rx="4" fill="#d4a03e" stroke="#080504" stroke-width="3"/>
+      <circle r="48" fill="#7f1d1d" stroke="url(#gold)" stroke-width="4"/>
+      <path d="M-38 8 A40 40 0 0 0 38 8 Z" fill="#f43f5e"/>
+      <circle cx="10" cy="-10" r="6" fill="#fecdd3" opacity="0.7"/>
+    </g>
+  
+  <rect x="0" y="305" width="400" height="75" fill="url(#fade)"/>
+</svg>

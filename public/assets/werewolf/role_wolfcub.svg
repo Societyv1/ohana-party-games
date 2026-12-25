@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380">
+  <defs>
+    <radialGradient id="spot" cx="50%" cy="36%" r="72%">
+      <stop offset="0%" stop-color="#9a3412"/>
+      <stop offset="56%" stop-color="#2e0d08"/>
+      <stop offset="100%" stop-color="#0c0403"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0b8"/>
+      <stop offset="50%" stop-color="#d4a03e"/>
+      <stop offset="100%" stop-color="#784f12"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="fade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090607" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#090607" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="380" fill="url(#spot)"/>
+  <circle cx="200" cy="118" r="78" fill="#fef3c7" opacity="0.12" filter="url(#glow)"/>
+  <path d="M22 360 L22 100 Q22 22 100 22 L300 22 Q378 22 378 100 L378 360" fill="none" stroke="url(#gold)" stroke-width="1.6" opacity="0.45"/>
+  <g fill="#fb923c" opacity="0.55">
+    <circle cx="64" cy="74" r="2.2"/><circle cx="336" cy="82" r="2"/><circle cx="92" cy="162" r="1.6"/><circle cx="312" cy="154" r="1.8"/>
+  </g>
+  
+    <path d="M225 60 A54 54 0 1 0 225 168 A40 40 0 1 1 225 60 Z" fill="#dc2626" opacity="0.82" filter="url(#glow)"/>
+    <g transform="translate(200,235)">
+      <path d="M-76 115 L-60 22 L-68 -64 L-24 -30 L0 -38 L24 -30 L68 -64 L60 22 L76 115 Z" fill="#1c0f11" stroke="url(#gold)" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Bright Fierce Eyes -->
+      <ellipse cx="-26" cy="-6" rx="11" ry="7" fill="#fbbf24" filter="url(#glow)"/>
+      <ellipse cx="26" cy="-6" rx="11" ry="7" fill="#fbbf24" filter="url(#glow)"/>
+      <circle cx="-26" cy="-6" r="3.5" fill="#7f1d1d"/><circle cx="26" cy="-6" r="3.5" fill="#7f1d1d"/>
+      <!-- Snout & Little Fangs -->
+      <polygon points="-16,18 16,18 0,34" fill="#33191c" stroke="url(#gold)" stroke-width="2"/>
+      <polygon points="-20,46 -12,66 -4,46" fill="#fff"/>
+      <polygon points="20,46 12,66 4,46" fill="#fff"/>
+    </g>
+  
+  <rect x="0" y="305" width="400" height="75" fill="url(#fade)"/>
+</svg>

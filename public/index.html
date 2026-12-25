@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="OHANA CARD" />
+  <title>OHANA CARD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Kanit:wght@400;600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-texture"></div>
+  <canvas id="fx-canvas" class="fx-canvas"></canvas>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- J Face Touch Alert Overlay -->
+  <div id="j-overlay" class="j-overlay hidden">
+    <div class="j-overlay-card">
+      <div id="j-overlay-avatar" class="j-overlay-avatar"></div>
+      <div class="j-overlay-badge">J — TOUCH FACE ALERT</div>
+      <h2 id="j-overlay-title">แตะหน้าแล้ว</h2>
+      <p>ทุกคนรีบเอามือจับหน้าตัวเองทันที คนสุดท้ายรับบทลงโทษ</p>
+      <button id="btn-close-j-overlay" class="btn btn-primary">รับทราบ</button>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rules-modal" class="modal hidden">
+    <div class="modal-backdrop" id="rules-modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>กติกาไพ่ OHANA CARD (A – K)</h2>
+        <button id="btn-close-rules" class="icon-btn" aria-label="ปิด">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="rules-grid" class="rules-grid"></div>
+    </div>
+  </div>
+
+  <!-- Player Foul Report Modal -->
+  <div id="foul-modal" class="modal hidden">
+    <div class="modal-backdrop" id="foul-modal-backdrop"></div>
+    <div class="modal-content modal-sm">
+      <div class="modal-header">
+        <h2>แจ้งจับผิดกฎ (ส่งให้ MC ยืนยัน)</h2>
+        <button id="btn-close-foul" class="icon-btn" aria-label="ปิด">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="foul-step-label">1. เลือกคนที่ทำผิดกฎ</div>
+      <div id="foul-player-buttons" class="target-buttons" style="margin-bottom:16px;"></div>
+
+      <div class="foul-step-label">2. เลือกข้อหา</div>
+      <div id="foul-reason-buttons" class="foul-reason-grid">
+        <button type="button" class="foul-reason-btn selected" data-reason="point">แอบชี้ (ห้ามชี้)</button>
+        <button type="button" class="foul-reason-btn" data-reason="pee">ไปฉี่ (ห้ามฉี่)</button>
+        <button type="button" class="foul-reason-btn" data-reason="q_talk">เผลอคุย / สบตากับ Q</button>
+        <button type="button" class="foul-reason-btn" data-reason="j_last">จับหน้าช้าสุด (J)</button>
+      </div>
+
+      <div id="foul-error" class="form-error hidden" style="margin-top:12px;"></div>
+      <button id="btn-submit-foul" type="button" class="btn btn-accent btn-block" style="margin-top:16px;">
+        ส่งให้ MC ตรวจสอบ
+      </button>
+    </div>
+  </div>
+
+  <!-- Host Buddy Manager Modal -->
+  <div id="buddy-modal" class="modal hidden">
+    <div class="modal-backdrop" id="buddy-modal-backdrop"></div>
+    <div class="modal-content modal-sm">
+      <div class="modal-header">
+        <h2>จัดการคู่บัดดี้ (Buddy)</h2>
+        <button id="btn-close-buddy" class="icon-btn" aria-label="ปิด">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="hint-text" style="margin-bottom:14px;">เลือกผู้เล่น 2 คนเพื่อจับคู่บัดดี้ หรือกดยกเลิกคู่เดิม</p>
+      <div class="buddy-select-row">
+        <select id="buddy-select-a" class="select-input"></select>
+        <span class="buddy-link-label">คู่กับ</span>
+        <select id="buddy-select-b" class="select-input"></select>
+      </div>
+      <div class="buddy-modal-actions">
+        <button id="btn-pair-buddy" class="btn btn-primary btn-sm">จับคู่บัดดี้</button>
+        <button id="btn-unpair-buddy" class="btn btn-ghost btn-sm">ยกเลิกบัดดี้ของคนแรก</button>
+      </div>
+      <div id="buddy-current-list" class="buddy-current-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. HOME VIEW ==================== -->
+  <main id="view-home" class="view active">
+    <div class="home-wrapper">
+      <div class="game-switch-bar">
+        <a href="/" class="game-switch-link active">OHANA CARD</a>
+        <a href="/werewolf.html" class="game-switch-link">WEREWOLF</a>
+      </div>
+      <div class="brand-kicker">OHANA TABLETOP EDITION</div>
+      <h1 class="brand-title">
+        <span class="brand-ohana">OHANA</span>
+        <span class="brand-card">CARD</span>
+      </h1>
+      <p class="brand-subtitle">
+        เกมไพ่ปาร์ตี้แบบเรียลไทม์ — จอกลาง MC กดสุ่มไพ่ มือถือผู้เล่นแต่ละคนดูตาตัวเอง ตำแหน่ง บัดดี้ และหน้าไพ่ได้ทันที
+      </p>
+
+      <div class="role-cards">
+        <button id="btn-go-host" class="role-card role-host">
+          <div class="role-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+            </svg>
+          </div>
+          <div class="role-text">
+            <h3>สร้างห้อง (หัวห้อง / MC)</h3>
+            <p>เปิดเป็นจอกลาง สร้างรหัส 4 หลัก + QR Code และเป็นคนกดสุ่มไพ่ให้วง</p>
+          </div>
+          <span class="role-arrow">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </span>
+        </button>
+
+        <button id="btn-go-join" class="role-card role-player">
+          <div class="role-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none">
+              <rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/>
+            </svg>
+          </div>
+          <div class="role-text">
+            <h3>เข้าห้องด้วยรหัส (ผู้เล่น)</h3>
+            <p>ถ่ายรูปหน้าตัวเองเป็นโปรไฟล์ กรอกโค้ด 4 หลัก แล้วลุ้นไพ่ผ่านมือถือ</p>
+          </div>
+          <span class="role-arrow">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="home-footer">
+        <button id="btn-open-rules-home" class="btn btn-ghost">ดูกติกาไพ่ทั้ง 13 ใบ</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 2. HOST LOBBY VIEW ==================== -->
+  <section id="view-host-lobby" class="view">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-host-home" class="btn btn-ghost btn-sm">หน้าแรก</button>
+        <span class="topbar-brand">OHANA CARD <small>MC LOBBY</small></span>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-ghost btn-sm btn-open-rules">กติกา</button>
+        <button class="btn btn-ghost btn-sm btn-toggle-voice">เสียงพากย์: เปิด</button>
+        <button class="btn btn-ghost btn-sm btn-toggle-sound">เสียง: เปิด</button>
+      </div>
+    </header>
+
+    <div class="host-lobby-grid">
+      <div class="panel join-info-panel">
+        <div class="panel-label">ROOM CODE</div>
+        <div id="host-lobby-code" class="giant-code">----</div>
+        <div class="qr-box">
+          <img id="host-qr-img" src="" alt="QR Code สำหรับเข้าห้อง" />
+        </div>
+        <div class="join-url-box">
+          <span>สแกน QR หรือเปิดลิงก์ใน Wi-Fi เดียวกัน</span>
+          <code id="host-join-url">กำลังโหลด...</code>
+        </div>
+      </div>
+
+      <div class="panel players-lobby-panel">
+        <div class="players-lobby-header">
+          <div>
+            <h2>ผู้เล่นในวง (<span id="host-player-count">0</span> คน)</h2>
+            <p class="hint-text">เรียงลำดับที่นั่งให้ตรงกับวงจริง เพื่อใช้คำนวณไพ่ 4 (ฝั่งซ้าย) และ 6 (ฝั่งขวา)</p>
+          </div>
+          <button id="btn-start-game" class="btn btn-primary btn-lg" disabled>
+            เริ่มเกม
+          </button>
+        </div>
+
+        <div id="host-lobby-players" class="lobby-players-grid">
+          <div class="empty-players">รอเพื่อนสแกน QR หรือกรอกรหัสเข้าวง (อย่างน้อย 2 คน)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. HOST GAME VIEW (MC MONITOR) ==================== -->
+  <section id="view-host-game" class="view">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-brand">OHANA CARD</span>
+        <span class="pill pill-code">ห้อง <strong id="host-game-code">----</strong></span>
+        <span class="pill pill-round">ROUND <strong id="host-round-count">1</strong></span>
+        <span class="pill pill-deck">เหลือ <strong id="host-deck-count">52</strong>/52 ใบ</span>
+        <span class="pill pill-king">KING <strong id="host-king-count">0</strong>/4</span>
+      </div>
+      <div class="topbar-right">
+        <button id="btn-open-buddy-modal" class="btn btn-ghost btn-sm">จัดการบัดดี้</button>
+        <button id="btn-host-reshuffle" class="btn btn-ghost btn-sm">สับสำรับใหม่</button>
+        <button id="btn-host-end-game" class="btn btn-accent btn-sm">จบเกม / สรุปผล</button>
+        <button id="btn-host-lobby-back" class="btn btn-ghost btn-sm">จัดวง/ล็อบบี้</button>
+        <button class="btn btn-ghost btn-sm btn-open-rules">กติกา</button>
+        <button class="btn btn-ghost btn-sm btn-toggle-voice">เสียงพากย์: เปิด</button>
+        <button class="btn btn-ghost btn-sm btn-toggle-sound">เสียง: เปิด</button>
+      </div>
+    </header>
+
+    <!-- Seating / Turn Strip -->
+    <div class="turn-strip-wrapper">
+      <div id="host-turn-strip" class="turn-strip"></div>
+    </div>
+
+    <!-- Pending Foul Reports Queue (MC Approval) -->
+    <div id="host-foul-queue" class="foul-queue-wrapper hidden"></div>
+
+    <!-- Main MC Stage -->
+    <div class="mc-stage">
+      <!-- Left: Illustrated 3D Playing Card -->
+      <div class="mc-card-area">
+        <div class="turn-callout">
+          <span class="turn-callout-label">ตาของ</span>
+          <div id="host-current-avatar" class="avatar-circle avatar-sm"></div>
+          <span id="host-current-player" class="turn-callout-name">-</span>
+        </div>
+
+        <div class="card-scene host-card-scene">
+          <div id="host-card-3d" class="playing-card-3d">
+            <div class="card-face card-back">
+              <img class="card-art-img" src="/assets/cards/card_back.jpg" alt="OHANA Card Back" />
+            </div>
+            <div id="host-card-front" class="card-face card-front">
+              <div class="ohana-card-inner">
+                <div class="ohana-art-frame">
+                  <img class="card-art-img card-front-art" src="/assets/cards/char_A.svg" alt="Playing Card" />
+                  <div class="card-corner top-left">
+                    <span class="card-rank">A</span>
+                    <span class="card-suit">♠</span>
+                  </div>
+                </div>
+                <div class="ohana-card-plate">
+                  <div class="ohana-plate-title">โดนคนเดียว</div>
+                  <div class="ohana-plate-sub">ยกช็อตคนเดียวเต็มๆ ไม่มีเพื่อนหาร</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mc-actions">
+          <button id="btn-draw-card" class="btn btn-primary btn-xl">สุ่มไพ่</button>
+          <button id="btn-next-turn" class="btn btn-accent btn-xl hidden">ตาถัดไป</button>
+          <div class="mc-shortcut-hint">กด Spacebar เพื่อสุ่มไพ่หรือไปตาถัดไป</div>
+        </div>
+      </div>
+
+      <!-- Right: Card Info, Randomizer (9/K), Buddy Picker (7), and Persistent J/Q/K Holders -->
+      <div class="mc-info-area">
+        <div id="host-waiting-box" class="panel mc-info-card">
+          <div class="waiting-kicker">ROUND <span id="host-waiting-round">1</span></div>
+          <h2>พร้อมสุ่มไพ่</h2>
+          <p>กดปุ่ม <strong>สุ่มไพ่</strong> (หรือกด Spacebar) เพื่อเปิดไพ่ให้ <strong id="host-waiting-name">ผู้เล่น</strong></p>
+        </div>
+
+        <div id="host-result-box" class="panel mc-info-card hidden">
+          <div class="rule-badge-row">
+            <span id="host-rule-rank-pill" class="rule-rank-pill">A ♠</span>
+            <span id="host-rule-subtitle" class="rule-subtitle">SOLO SHOT</span>
+          </div>
+          <h2 id="host-rule-title" class="rule-title">โดนคนเดียว</h2>
+          <p id="host-rule-desc" class="rule-desc"></p>
+
+          <div id="host-affected-box" class="affected-box hidden"></div>
+
+          <!-- Target Picker for Card 2 / 3 -->
+          <div id="host-target-picker" class="target-picker hidden">
+            <div id="host-target-picker-label" class="target-picker-label">เลือกเพื่อนที่โดนด้วย:</div>
+            <div id="host-target-buttons" class="target-buttons"></div>
+          </div>
+
+          <!-- Buddy Quick Picker for Card 7 -->
+          <div id="host-buddy-picker" class="target-picker hidden">
+            <div class="target-picker-label">จับคู่บัดดี้ให้เจ้าของตา (กติกาเสริมไพ่ 7):</div>
+            <div id="host-buddy-buttons" class="target-buttons"></div>
+          </div>
+
+          <!-- Special Randomizer for 9 & K -->
+          <div id="host-special-box" class="special-box hidden">
+            <div class="special-box-header">
+              <span id="host-special-tag" class="special-tag">MINI-GAME</span>
+              <button id="btn-reroll-special" class="btn btn-ghost btn-xs">สุ่มโจทย์ใหม่</button>
+            </div>
+            <div class="special-content">
+              <h3 id="host-special-title" class="special-title">กำลังสุ่ม...</h3>
+              <p id="host-special-text" class="special-text"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Persistent Court Holders (J, Q, K) -->
+        <div class="status-holders-bar">
+          <div class="holder-chip holder-j">
+            <div class="holder-head">
+              <span class="holder-rank-tag tag-j">J</span>
+              <span class="holder-label">จับหน้า (ค้างตำแหน่ง)</span>
+            </div>
+            <div id="host-j-holder" class="holder-person">ยังไม่มี</div>
+            <button id="btn-host-trigger-j" class="btn btn-xs btn-warning hidden">แจ้งเตือนแตะหน้า</button>
+          </div>
+
+          <div class="holder-chip holder-q">
+            <div class="holder-head">
+              <span class="holder-rank-tag tag-q">Q</span>
+              <span class="holder-label">เพื่อนไม่คบ (ค้างตำแหน่ง)</span>
+            </div>
+            <div id="host-q-holder" class="holder-person">ยังไม่มี</div>
+          </div>
+
+          <div class="holder-chip holder-k">
+            <div class="holder-head">
+              <span class="holder-rank-tag tag-k">K</span>
+              <span class="holder-label">กษัตริย์ประจำรอบ (ค้างตำแหน่ง)</span>
+            </div>
+            <div id="host-k-holder" class="holder-person">ยังไม่มี</div>
+            <div id="host-k-rule" class="holder-subrule hidden"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. PLAYER JOIN VIEW ==================== -->
+  <section id="view-player-join" class="view">
+    <div class="mobile-shell">
+      <div class="mobile-top-nav">
+        <button id="btn-join-back" class="btn btn-ghost btn-sm">กลับ</button>
+        <span class="topbar-brand">OHANA CARD</span>
+      </div>
+
+      <div class="panel join-form-panel">
+        <h2>เข้าห้องปาร์ตี้</h2>
+        <p class="hint-text">ถ่ายรูปหน้าตัวเองเป็นโปรไฟล์ แล้วกรอกรหัสห้อง 4 หลัก</p>
+
+        <form id="form-player-join" class="join-form">
+          <!-- Selfie Photo Avatar Capture -->
+          <div class="selfie-section">
+            <div id="selfie-preview" class="selfie-preview">
+              <svg viewBox="0 0 24 24" width="38" height="38" stroke="currentColor" stroke-width="1.5" fill="none">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </div>
+            <video id="webcam-video" class="webcam-video hidden" autoplay playsinline muted></video>
+            <div class="selfie-actions">
+              <label for="input-selfie-file" class="btn btn-primary btn-sm">
+                ถ่ายรูป / เลือกรูป
+              </label>
+              <input id="input-selfie-file" type="file" accept="image/*" capture="user" class="sr-only" />
+              <button type="button" id="btn-open-webcam" class="btn btn-ghost btn-sm">เปิดกล้องสด</button>
+              <button type="button" id="btn-snap-webcam" class="btn btn-accent btn-sm hidden">กดถ่ายภาพ</button>
+              <button type="button" id="btn-clear-selfie" class="btn btn-ghost btn-xs hidden">ลบรูป</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="input-room-code">รหัสห้อง (4 หลัก)</label>
+            <input
+              id="input-room-code"
+              type="text"
+              inputmode="numeric"
+              maxlength="4"
+              placeholder="เช่น 4829"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="input-player-name">ชื่อเล่นของคุณ</label>
+            <input
+              id="input-player-name"
+              type="text"
+              maxlength="18"
+              placeholder="เช่น ไอต๊อก, บอล, เมย์"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div id="join-error" class="form-error hidden"></div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">
+            เข้าวง
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. PLAYER LOBBY VIEW ==================== -->
+  <section id="view-player-lobby" class="view">
+    <div class="mobile-shell">
+      <div class="panel player-waiting-panel">
+        <div id="player-lobby-avatar" class="avatar-circle avatar-xl"></div>
+        <h2 id="player-lobby-name">ผู้เล่น</h2>
+        <div class="pill pill-code">ห้อง <strong id="player-lobby-code">----</strong></div>
+        <div class="waiting-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="waiting-msg">เข้าวงเรียบร้อยแล้ว<br />รอหัวห้อง (MC) กดเริ่มเกมสักครู่</p>
+        <div id="player-lobby-count" class="hint-text">ผู้เล่นในห้อง 0 คน</div>
+        <button id="btn-player-leave" class="btn btn-ghost btn-sm" style="margin-top: 16px;">ออกจากห้อง</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. PLAYER GAME VIEW (MOBILE) ==================== -->
+  <section id="view-player-game" class="view">
+    <div class="mobile-shell player-game-shell">
+      <!-- Compact Header -->
+      <header class="player-header">
+        <div class="player-me">
+          <div id="player-game-avatar" class="avatar-circle avatar-sm"></div>
+          <div>
+            <div id="player-game-name" class="me-name">ผู้เล่น</div>
+            <div class="me-sub">ห้อง <span id="player-game-code">----</span></div>
+          </div>
+        </div>
+        <div class="player-header-right">
+          <span class="pill pill-shots pill-sm">โดน <strong id="player-my-shots">0</strong> แก้ว</span>
+          <span class="pill pill-round pill-sm">R<strong id="player-round-count">1</strong></span>
+          <button id="btn-open-foul-modal" class="btn btn-accent btn-xs">แจ้งจับผิด</button>
+          <button class="icon-btn btn-open-rules" title="กติกา">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- My Position, Persistent Role (J/Q/K) & Buddy Info Card -->
+      <div class="player-meta-grid">
+        <div class="meta-box">
+          <div class="meta-label">ตำแหน่งของคุณ</div>
+          <div id="player-my-role" class="meta-value">ผู้เล่นปกติ</div>
+          <button id="btn-player-trigger-j" class="btn btn-xs btn-warning hidden" style="margin-top:6px;">
+            แตะหน้าแล้ว (แจ้งทั้งวง)
+          </button>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">บัดดี้ของคุณ</div>
+          <div id="player-my-buddy" class="meta-buddy-row">
+            <span class="meta-muted">ยังไม่มีบัดดี้</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active King Rule Banner (if any K is active) -->
+      <div id="player-active-king-bar" class="active-king-bar hidden">
+        <span class="king-bar-tag">KING</span>
+        <span id="player-active-king-text"></span>
+      </div>
+
+      <!-- Turn Banner -->
+      <div id="player-turn-banner" class="turn-banner">
+        <div id="player-turn-main" class="turn-banner-main">รอหัวห้อง...</div>
+        <div id="player-turn-sub" class="turn-banner-sub"></div>
+      </div>
+
+      <!-- Hit / Buddy Hit Alert Banner -->
+      <div id="player-hit-banner" class="hit-banner hidden"></div>
+
+      <!-- Center: Custom Illustrated Playing Card in Phone -->
+      <div class="player-card-stage">
+        <div class="card-scene player-card-scene">
+          <div id="player-card-3d" class="playing-card-3d">
+            <div class="card-face card-back">
+              <img class="card-art-img" src="/assets/cards/card_back.jpg" alt="OHANA Card Back" />
+              <div id="player-card-back-hint" class="card-back-caption">รอ MC สุ่มไพ่</div>
+            </div>
+            <div id="player-card-front" class="card-face card-front">
+              <div class="ohana-card-inner">
+                <div class="ohana-art-frame">
+                  <img class="card-art-img card-front-art" src="/assets/cards/char_A.svg" alt="Playing Card" />
+                  <div class="card-corner top-left">
+                    <span class="card-rank">A</span>
+                    <span class="card-suit">♠</span>
+                  </div>
+                </div>
+                <div class="ohana-card-plate">
+                  <div class="ohana-plate-title">โดนคนเดียว</div>
+                  <div class="ohana-plate-sub">ยกช็อตคนเดียวเต็มๆ ไม่มีเพื่อนหาร</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Rule Caption -->
+        <div id="player-card-caption" class="player-card-caption hidden">
+          <div id="player-rule-rank-tag" class="player-rank-tag">A ♠</div>
+          <h3 id="player-rule-title"></h3>
+          <p id="player-rule-desc"></p>
+
+          <div id="player-special-box" class="player-special-box hidden">
+            <div id="player-special-title" class="player-special-title"></div>
+            <p id="player-special-text" class="player-special-text"></p>
+          </div>
+
+          <!-- Target Picker (Card 2 / 3 on my turn) -->
+          <div id="player-target-picker" class="target-picker hidden">
+            <div id="player-target-picker-label" class="target-picker-label">แตะเลือกเพื่อนให้โดนด้วย:</div>
+            <div id="player-target-buttons" class="target-buttons"></div>
+          </div>
+
+          <!-- Buddy Picker (Card 7 on my turn) -->
+          <div id="player-buddy-picker" class="target-picker hidden">
+            <div class="target-picker-label">เลือกบัดดี้ของคุณ (ถ้าเล่นกติกาจับบัดดี้):</div>
+            <div id="player-buddy-buttons" class="target-buttons"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. END-GAME SHOT SUMMARY VIEW ==================== -->
+  <section id="view-summary" class="view">
+    <div class="summary-shell">
+      <div class="summary-header">
+        <div class="brand-kicker">OHANA CARD — GAME SUMMARY</div>
+        <h1>สรุปยอดช็อตท้ายเกม</h1>
+        <div class="summary-stats-row">
+          <span class="pill pill-round">เล่นทั้งหมด <strong id="summary-total-rounds">1</strong> Round</span>
+          <span class="pill pill-king">รวมทั้งวง <strong id="summary-total-shots">0</strong> แก้ว</span>
+        </div>
+      </div>
+
+      <!-- Top Drinker Spotlight -->
+      <div id="summary-top-card" class="panel summary-top-card">
+        <div class="top-label">คนโดนเยอะสุดของวง (MOST SHOTS)</div>
+        <div id="summary-top-avatars" class="summary-top-avatars"></div>
+        <h2 id="summary-top-names">-</h2>
+        <div id="summary-top-shots" class="summary-top-shots">0 แก้ว</div>
+      </div>
+
+      <!-- Full Leaderboard -->
+      <div class="panel summary-board-panel">
+        <div class="summary-board-title">สรุปรายคนทั้งหมด</div>
+        <div id="summary-leaderboard" class="summary-leaderboard"></div>
+      </div>
+
+      <!-- Host-only controls -->
+      <div id="summary-host-actions" class="summary-actions hidden">
+        <button id="btn-summary-play-again" class="btn btn-primary btn-lg">เล่นรอบใหม่ (รีเซ็ตยอด)</button>
+        <button id="btn-summary-lobby" class="btn btn-ghost btn-lg">กลับไปล็อบบี้</button>
+      </div>
+      <div id="summary-player-wait" class="hint-text hidden" style="text-align:center;">
+        รอหัวห้อง (MC) เริ่มเกมรอบใหม่หรือกลับไปล็อบบี้
+      </div>
+    </div>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/sound.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

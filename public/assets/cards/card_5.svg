@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#fbf9f2"/>
+      <stop offset="100%" stop-color="#f3eee2"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5c878"/>
+      <stop offset="50%" stop-color="#c6983e"/>
+      <stop offset="100%" stop-color="#9e7426"/>
+    </linearGradient>
+    <linearGradient id="crimson" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b92329"/>
+      <stop offset="100%" stop-color="#7c151a"/>
+    </linearGradient>
+    <g id="goblet">
+      <!-- Goblet stem & base -->
+      <path d="M-24 95 L24 95 L16 86 L6 84 L6 46 L-6 46 L-6 84 L-16 86 Z" fill="url(#gold)" stroke="#141210" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="64" rx="10" ry="6" fill="url(#gold)" stroke="#141210" stroke-width="3.5"/>
+      <!-- Goblet cup -->
+      <path d="M-36 -10 C-36 30 -18 46 0 46 C18 46 36 30 36 -10 Z" fill="url(#gold)" stroke="#141210" stroke-width="4.5"/>
+      <!-- Crimson wine -->
+      <path d="M-28 0 C-26 24 -12 37 0 37 C12 37 26 24 28 0 Z" fill="url(#crimson)" stroke="#141210" stroke-width="3"/>
+      <!-- Rim & highlight -->
+      <ellipse cx="0" cy="-10" rx="36" ry="9" fill="#f7f4ec" stroke="#141210" stroke-width="4"/>
+      <ellipse cx="0" cy="-10" rx="28" ry="5" fill="url(#crimson)"/>
+      <path d="M-12 10 L0 22 L12 10 L0 -2 Z" fill="url(#gold)" stroke="#141210" stroke-width="2.5"/>
+    </g>
+  </defs>
+
+  <rect width="600" height="900" fill="url(#bgGrad)"/>
+
+  <!-- Decorative Outer Filigree Rays -->
+  <g transform="translate(300,450)" stroke="url(#gold)" stroke-width="2.5" opacity="0.85">
+    <circle r="215" fill="none" stroke-dasharray="6 8"/>
+    <circle r="196" fill="none" stroke="#141210" stroke-width="2" opacity="0.25"/>
+    <g id="rays">
+      <line x1="0" y1="-255" x2="0" y2="-220"/>
+      <line x1="0" y1="220" x2="0" y2="255"/>
+      <line x1="-255" y1="0" x2="-220" y2="0"/>
+      <line x1="220" y1="0" x2="255" y2="0"/>
+      <line x1="-180" y1="-180" x2="-155" y2="-155"/>
+      <line x1="180" y1="-180" x2="155" y2="-155"/>
+      <line x1="-180" y1="180" x2="-155" y2="155"/>
+      <line x1="180" y1="180" x2="155" y2="155"/>
+    </g>
+  </g>
+
+  <!-- Central Radiant Sunburst -->
+  <g transform="translate(300,450)">
+    <polygon points="0,-105 18,-35 85,-62 35,-10 105,0 35,10 85,62 18,35 0,105 -18,35 -85,62 -35,10 -105,0 -35,-10 -85,-62 -18,-35" fill="url(#gold)" stroke="#141210" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle r="38" fill="#141210" stroke="url(#gold)" stroke-width="4"/>
+    <polygon points="0,-24 14,0 0,24 -14,0" fill="url(#crimson)" stroke="url(#gold)" stroke-width="3"/>
+  </g>
+
+  <!-- 5 Clinking Goblets in Circular Wreath -->
+  <g transform="translate(300,450)">
+    <g transform="rotate(0) translate(0,-160) scale(0.95)"><use href="#goblet"/></g>
+    <g transform="rotate(72) translate(0,-160) scale(0.95)"><use href="#goblet"/></g>
+    <g transform="rotate(144) translate(0,-160) scale(0.95)"><use href="#goblet"/></g>
+    <g transform="rotate(216) translate(0,-160) scale(0.95)"><use href="#goblet"/></g>
+    <g transform="rotate(288) translate(0,-160) scale(0.95)"><use href="#goblet"/></g>
+  </g>
+
+  <!-- Sparkle Stars -->
+  <g fill="url(#gold)" stroke="#141210" stroke-width="1.5">
+    <path d="M300 130 L306 144 L320 150 L306 156 L300 170 L294 156 L280 150 L294 144 Z"/>
+    <path d="M300 730 L306 744 L320 750 L306 756 L300 770 L294 756 L280 750 L294 744 Z"/>
+    <path d="M92 435 L97 445 L107 450 L97 455 L92 465 L87 455 L77 450 L87 445 Z"/>
+    <path d="M508 435 L513 445 L523 450 L513 455 L508 465 L503 455 L493 450 L503 445 Z"/>
+  </g>
+</svg>

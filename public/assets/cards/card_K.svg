@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <defs>
+    <radialGradient id="bgGradK" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#fbf9f2"/>
+      <stop offset="100%" stop-color="#f2ece0"/>
+    </radialGradient>
+    <linearGradient id="goldK" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ebd184"/>
+      <stop offset="50%" stop-color="#c6963b"/>
+      <stop offset="100%" stop-color="#966c20"/>
+    </linearGradient>
+    <linearGradient id="crimsonK" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bd2329"/>
+      <stop offset="100%" stop-color="#7c1419"/>
+    </linearGradient>
+    <g id="kingHalf">
+      <!-- Radiant Lines Behind Crown -->
+      <g stroke="url(#goldK)" stroke-width="2.5" opacity="0.85">
+        <line x1="0" y1="-345" x2="0" y2="-385"/>
+        <line x1="-60" y1="-335" x2="-82" y2="-370"/>
+        <line x1="60" y1="-335" x2="82" y2="-370"/>
+        <line x1="-115" y1="-305" x2="-150" y2="-332"/>
+        <line x1="115" y1="-305" x2="150" y2="-332"/>
+        <line x1="-150" y1="-255" x2="-195" y2="-268"/>
+        <line x1="150" y1="-255" x2="195" y2="-268"/>
+      </g>
+      <!-- Royal Mantle / Shoulders -->
+      <path d="M-165 0 L-128 -135 L-55 -165 L0 -125 L55 -165 L128 -135 L165 0 Z" fill="#141210" stroke="url(#goldK)" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M-135 0 L-105 -112 L-45 -135 L0 -96 L45 -135 L105 -112 L135 0 Z" fill="url(#crimsonK)" stroke="url(#goldK)" stroke-width="3.5"/>
+      <!-- Royal Collar -->
+      <path d="M-92 -142 L-62 -210 L0 -165 L62 -210 L92 -142 L0 -108 Z" fill="url(#crimsonK)" stroke="#141210" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M-76 -144 L-54 -192 L0 -154 L54 -192 L76 -144" fill="none" stroke="url(#goldK)" stroke-width="3"/>
+      <!-- Center Crest Diamond -->
+      <polygon points="0,-108 34,-54 0,0 -34,-54" fill="#141210" stroke="url(#goldK)" stroke-width="4"/>
+      <polygon points="0,-84 20,-54 0,-24 -20,-54" fill="url(#crimsonK)" stroke="url(#goldK)" stroke-width="2.5"/>
+      <!-- Royal Scepter -->
+      <g transform="translate(88,-90) rotate(14)">
+        <rect x="-5" y="-120" width="10" height="200" fill="url(#goldK)" stroke="#141210" stroke-width="3.5"/>
+        <circle cx="0" cy="-126" r="18" fill="url(#crimsonK)" stroke="#141210" stroke-width="4"/>
+        <polygon points="0,-158 10,-140 0,-122 -10,-140" fill="url(#goldK)" stroke="#141210" stroke-width="3"/>
+      </g>
+      <!-- Royal Goblet -->
+      <g transform="translate(-88,-90) rotate(-14)">
+        <path d="M-18 -85 C-18 -58 -8 -48 0 -48 C8 -48 18 -58 18 -85 Z" fill="url(#goldK)" stroke="#141210" stroke-width="3.5"/>
+        <rect x="-4" y="-48" width="8" height="36" fill="url(#goldK)" stroke="#141210" stroke-width="3"/>
+        <path d="M-16 -12 L16 -12 L10 -20 L-10 -20 Z" fill="url(#goldK)" stroke="#141210" stroke-width="3"/>
+      </g>
+      <!-- Grand Jeweled Crown -->
+      <g transform="translate(0,-200)">
+        <path d="M-86 0 L-108 -95 L-48 -46 L0 -128 L48 -46 L108 -95 L86 0 Z" fill="url(#goldK)" stroke="#141210" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="-86" y="0" width="172" height="26" rx="6" fill="url(#goldK)" stroke="#141210" stroke-width="5"/>
+        <polygon points="0,-96 14,-66 0,-36 -14,-66" fill="url(#crimsonK)" stroke="#141210" stroke-width="3"/>
+        <polygon points="-58,-44 -48,-24 -58,-8 -68,-24" fill="url(#crimsonK)" stroke="#141210" stroke-width="2.5"/>
+        <polygon points="58,-44 68,-24 58,-8 48,-24" fill="url(#crimsonK)" stroke="#141210" stroke-width="2.5"/>
+        <circle cx="0" cy="13" r="6" fill="url(#crimsonK)" stroke="#141210" stroke-width="2"/>
+        <circle cx="-46" cy="13" r="5" fill="#141210"/>
+        <circle cx="46" cy="13" r="5" fill="#141210"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="600" height="900" fill="url(#bgGradK)"/>
+
+  <!-- Symmetrical Court Card Framing -->
+  <g transform="translate(300,450)">
+    <use href="#kingHalf"/>
+    <g transform="rotate(180)"><use href="#kingHalf"/></g>
+    <line x1="-185" y1="0" x2="185" y2="0" stroke="url(#goldK)" stroke-width="6"/>
+    <polygon points="0,-16 26,0 0,16 -26,0" fill="url(#goldK)" stroke="#141210" stroke-width="3.5"/>
+  </g>
+</svg>
