@@ -1468,5 +1468,10 @@
     }
   }
 
+  // Keep Render/cloud instance awake while Host/Player tab is open
+  setInterval(() => {
+    fetch('/api/meta', { cache: 'no-store' }).catch(() => {});
+  }, 4 * 60 * 1000);
+
   init();
 })();
