@@ -113,6 +113,21 @@
       </p>
 
       <div class="role-cards">
+        <button id="btn-go-solo" class="role-card role-host" style="border-color:rgba(212,175,95,0.75);background:linear-gradient(135deg,rgba(212,175,95,0.14),rgba(18,20,26,0.92));">
+          <div class="role-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none">
+              <rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M9 12h6M12 9v6"/>
+            </svg>
+          </div>
+          <div class="role-text">
+            <h3>เล่นทันทีบนเครื่องเดียว (iPad / จอกลาง)</h3>
+            <p>เปิดกองไพ่ 52 ใบกดสุ่มได้ทันที ไม่ต้องสร้างห้อง พร้อมสุ่ม 9 มินิเกม, ภารกิจ K และเสียงพากย์ไทย</p>
+          </div>
+          <span class="role-arrow">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </span>
+        </button>
+
         <button id="btn-go-host" class="role-card role-host">
           <div class="role-icon">
             <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none">
@@ -149,6 +164,94 @@
       </div>
     </div>
   </main>
+
+  <!-- ==================== 1B. SINGLE-DEVICE QUICK PLAY VIEW (IPAD) ==================== -->
+  <section id="view-solo-game" class="view">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-solo-home" class="btn btn-ghost btn-sm">หน้าแรก</button>
+        <span class="topbar-brand">OHANA CARD <small>QUICK PLAY</small></span>
+        <span class="pill pill-deck">เหลือ <strong id="solo-deck-count">52</strong>/52 ใบ</span>
+        <span class="pill pill-king">KING <strong id="solo-king-count">0</strong>/4</span>
+      </div>
+      <div class="topbar-right">
+        <button id="btn-solo-reshuffle" class="btn btn-ghost btn-sm">สับสำรับใหม่</button>
+        <button class="btn btn-ghost btn-sm btn-open-rules">กติกา</button>
+        <button class="btn btn-ghost btn-sm btn-toggle-voice">เสียงพากย์: เปิด</button>
+        <button class="btn btn-ghost btn-sm btn-toggle-sound">เสียง: เปิด</button>
+      </div>
+    </header>
+
+    <div class="mc-stage">
+      <!-- Left: Tap-to-Draw 3D OHANA Card -->
+      <div class="mc-card-area">
+        <div class="card-scene host-card-scene">
+          <div id="solo-card-3d" class="playing-card-3d">
+            <div class="card-face card-back">
+              <img class="card-art-img" src="/assets/cards/card_back.jpg" alt="OHANA Card Back" />
+              <div class="card-back-caption">แตะไพ่เพื่อสุ่มใบแรก</div>
+            </div>
+            <div id="solo-card-front" class="card-face card-front">
+              <div class="ohana-card-inner">
+                <div class="ohana-art-frame">
+                  <img class="card-art-img card-front-art" src="/assets/cards/char_A.svg" alt="Playing Card" />
+                  <div class="card-corner top-left">
+                    <span class="card-rank">A</span>
+                    <span class="card-suit">♠</span>
+                  </div>
+                </div>
+                <div class="ohana-card-plate">
+                  <div class="ohana-plate-title">โดนคนเดียว</div>
+                  <div class="ohana-plate-sub">ยกช็อตคนเดียวเต็มๆ ไม่มีเพื่อนหาร</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mc-actions">
+          <button id="btn-solo-draw" class="btn btn-primary btn-xl">สุ่มไพ่!</button>
+          <div class="mc-shortcut-hint">แตะที่ตัวไพ่ หรือกด Spacebar เพื่อสุ่มใบถัดไป</div>
+        </div>
+      </div>
+
+      <!-- Right: Rule & 9/K Randomizer -->
+      <div class="mc-info-area">
+        <div id="solo-waiting-box" class="panel mc-info-card">
+          <div class="waiting-kicker">SINGLE DEVICE MODE</div>
+          <h2>พร้อมเปิดไพ่แล้ว</h2>
+          <p>แตะที่ตัวไพ่หรือกดปุ่ม <strong>สุ่มไพ่!</strong> เพื่อเริ่มเล่นได้ทันที (สำรับ 52 ใบมาตรฐาน เว้นระยะ J / Q / K อัตโนมัติ)</p>
+        </div>
+
+        <div id="solo-result-box" class="panel mc-info-card hidden">
+          <div class="rule-badge-row">
+            <span id="solo-rule-rank-pill" class="rule-rank-pill">A ♠</span>
+            <span id="solo-rule-subtitle" class="rule-subtitle">SOLO SHOT</span>
+          </div>
+          <h2 id="solo-rule-title" class="rule-title">โดนคนเดียว</h2>
+          <p id="solo-rule-desc" class="rule-desc"></p>
+
+          <div id="solo-special-box" class="special-box hidden">
+            <div class="special-box-header">
+              <span id="solo-special-tag" class="special-tag">MINI-GAME</span>
+              <button id="btn-solo-reroll" class="btn btn-ghost btn-xs">สุ่มโจทย์ใหม่</button>
+            </div>
+            <div class="special-content">
+              <h3 id="solo-special-title" class="special-title">กำลังสุ่ม...</h3>
+              <p id="solo-special-text" class="special-text"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="padding:14px 16px;">
+          <div class="meta-label" style="margin-bottom:8px;">ไพ่ที่เปิดไปแล้วล่าสุด</div>
+          <div id="solo-history-strip" class="target-buttons">
+            <span class="hint-text">ยังไม่ได้เปิดไพ่</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ==================== 2. HOST LOBBY VIEW ==================== -->
   <section id="view-host-lobby" class="view">

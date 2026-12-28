@@ -18,7 +18,16 @@
     lastAnnouncedSummary: false,
     spinTimer: null,
     foulAccusedId: null,
-    foulReasonCode: 'point'
+    foulReasonCode: 'point',
+    solo: {
+      deck: [],
+      currentCard: null,
+      kingsDrawn: 0,
+      history: [],
+      usedMini: new Set(),
+      usedKing: new Set(),
+      busy: false
+    }
   };
 
   async function requestWakeLock() {
@@ -1220,7 +1229,175 @@
     showView('view-home');
   });
 
+  // ==================== SINGLE-DEVICE QUICK PLAY MODE ====================
+  function pickUnusedLocal(list, usedSet) {
+    if (!list || !list.length) return null;
+    let avail = list.filter((i) => !usedSet.has(i.id));
+    if (!avail.length) {
+      usedSet.clear();
+      avail = list;
+    }
+    const chosen = avail[Math.floor(Math.random() * avail.length)];
+    usedSet.add(chosen.id);
+    return chosen;
+  }
+
+  async function initSoloDeck(announce = false) {
+    try {
+      const res = await fetch('/api/quick-deck', { cache: 'no-store' });
+      const data = await res.json();
+      app.solo.deck = data.deck || [];
+      app.solo.currentCard = null;
+      app.solo.kingsDrawn = 0;
+      app.solo.history = [];
+      app.solo.usedMini.clear();
+      app.solo.usedKing.clear();
+      $('solo-deck-count').textContent = app.solo.deck.length;
+      $('solo-king-count').textContent = '0';
+      $('solo-card-3d').classList.remove('is-flipped');
+      $('solo-waiting-box').classList.remove('hidden');
+      $('solo-result-box').classList.add('hidden');
+      $('btn-solo-draw').textContent = 'สุ่มไพ่!';
+      $('solo-history-strip').innerHTML = '<span class="hint-text">ยังไม่ได้เปิดไพ่</span>';
+      if (announce) showToast('สับสำรับไพ่ 52 ใบใหม่เรียบร้อยแล้ว');
+    } catch (_) {
+      showToast('โหลดสำรับไพ่ไม่สำเร็จ กรุณาลองใหม่');
+    }
+  }
+
+  function renderSoloHistory() {
+    const el = $('solo-history-strip');
+    if (!app.solo.history.length) {
+      el.innerHTML = '<span class="hint-text">ยังไม่ได้เปิดไพ่</span>';
+      return;
+    }
+    el.innerHTML = app.solo.history
+      .slice(0, 10)
+      .map((c) => `<span class="pill pill-sm" style="border-color:${c.color === 'red' ? 'rgba(225,29,72,0.5)' : 'var(--border)'};color:${c.color === 'red' ? '#fda4af' : '#f3d58d'}">${c.rank} ${c.symbol}</span>`)
+      .join('');
+  }
+
+  function showSoloSpecial(card) {
+    const box = $('solo-special-box');
+    if (card.rank === '9') {
+      const mg = pickUnusedLocal(app.meta.miniGames || [], app.solo.usedMini);
+      if (!mg) return;
+      box.classList.remove('hidden', 'is-king');
+      $('solo-special-tag').textContent = 'MINI-GAME ROULETTE';
+      box.classList.add('spinning');
+      $('solo-special-text').textContent = 'กำลังสุ่มมินิเกม...';
+      runRouletteEffect(
+        'minigame',
+        (lbl) => ($('solo-special-title').textContent = lbl),
+        () => {
+          box.classList.remove('spinning');
+          $('solo-special-title').textContent = mg.name;
+          $('solo-special-text').textContent = mg.rule;
+          voice.speak(`ได้ 9 มินิเกม ${mg.name}`);
+        }
+      );
+    } else if (card.rank === 'K') {
+      const kc = pickUnusedLocal(app.meta.kingChallenges || [], app.solo.usedKing);
+      if (!kc) return;
+      const text = kc.text.replace(/\{player\}/g, 'เจ้าของตา');
+      box.classList.remove('hidden');
+      box.classList.add('is-king');
+      $('solo-special-tag').textContent =
+        app.solo.kingsDrawn === 4 ? 'FINAL KING (4/4)' : `KING DECREE (${app.solo.kingsDrawn}/4)`;
+      box.classList.add('spinning');
+      $('solo-special-text').textContent = 'กำลังสุ่มภารกิจ King...';
+      runRouletteEffect(
+        'king',
+        (lbl) => ($('solo-special-title').textContent = lbl),
+        () => {
+          box.classList.remove('spinning');
+          $('solo-special-title').textContent = kc.title;
+          $('solo-special-text').textContent = text;
+          voice.speak(text);
+        }
+      );
+    } else {
+      box.classList.add('hidden');
+    }
+  }
+
+  function drawSoloCard() {
+    if (app.solo.busy) return;
+    if (app.solo.deck.length === 0) {
+      initSoloDeck(true);
+      return;
+    }
+    app.solo.busy = true;
+    const card3d = $('solo-card-3d');
+    const wasFlipped = card3d.classList.contains('is-flipped');
+
+    const revealNext = () => {
+      const card = app.solo.deck.pop();
+      app.solo.currentCard = card;
+      if (card.rank === 'K') app.solo.kingsDrawn++;
+      app.solo.history.unshift(card);
+
+      $('solo-deck-count').textContent = app.solo.deck.length;
+      $('solo-king-count').textContent = app.solo.kingsDrawn;
+      $('btn-solo-draw').textContent = app.solo.deck.length === 0 ? 'ไพ่หมดสำรับ — กดสับใหม่' : 'สุ่มไพ่ใบถัดไป';
+
+      populateCardFront($('solo-card-front'), card);
+      card3d.classList.add('is-flipped');
+      sound.cardFlip();
+      triggerCardBurst(card3d, card.rule?.badgeColor || '#f59e0b', card.rank === 'K' || card.rank === '5' ? 42 : 24);
+
+      $('solo-waiting-box').classList.add('hidden');
+      $('solo-result-box').classList.remove('hidden');
+      const rankPill = $('solo-rule-rank-pill');
+      rankPill.textContent = `${card.rank} ${card.symbol}`;
+      rankPill.style.background = card.rule.badgeColor || '#b91c1c';
+      $('solo-rule-subtitle').textContent = card.rule.subtitle;
+      $('solo-rule-title').textContent = card.rule.title;
+      $('solo-rule-desc').textContent = card.rule.description;
+
+      renderSoloHistory();
+
+      if (card.rank === '9' || card.rank === 'K') {
+        showSoloSpecial(card);
+      } else {
+        $('solo-special-box').classList.add('hidden');
+        voice.speak(buildCardAnnouncement({ card, player: { name: '' } }).trim());
+      }
+
+      app.solo.busy = false;
+    };
+
+    if (wasFlipped) {
+      card3d.classList.remove('is-flipped');
+      setTimeout(revealNext, 260);
+    } else {
+      revealNext();
+    }
+  }
+
   // ==================== UI EVENT BINDINGS ====================
+  $('btn-go-solo').addEventListener('click', async () => {
+    sound.ensureContext();
+    voice.unlock();
+    requestWakeLock();
+    app.role = 'solo';
+    showView('view-solo-game');
+    await initSoloDeck(false);
+  });
+
+  $('btn-solo-home').addEventListener('click', () => {
+    app.role = null;
+    voice.stop();
+    showView('view-home');
+  });
+
+  $('btn-solo-draw').addEventListener('click', drawSoloCard);
+  $('solo-card-3d').addEventListener('click', drawSoloCard);
+  $('btn-solo-reshuffle').addEventListener('click', () => initSoloDeck(true));
+  $('btn-solo-reroll').addEventListener('click', () => {
+    if (app.solo.currentCard) showSoloSpecial(app.solo.currentCard);
+  });
+
   $('btn-go-host').addEventListener('click', () => {
     sound.ensureContext();
     voice.unlock();
@@ -1406,9 +1583,14 @@
 
   window.addEventListener('keydown', (e) => {
     if (e.code !== 'Space') return;
-    if (app.role !== 'host' || app.roomState?.phase !== 'playing') return;
     if (!$('rules-modal').classList.contains('hidden')) return;
     if (!$('buddy-modal').classList.contains('hidden')) return;
+    if (app.role === 'solo') {
+      e.preventDefault();
+      drawSoloCard();
+      return;
+    }
+    if (app.role !== 'host' || app.roomState?.phase !== 'playing') return;
     e.preventDefault();
     if (!app.roomState.currentDraw) $('btn-draw-card').click();
     else $('btn-next-turn').click();

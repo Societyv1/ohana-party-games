@@ -30,9 +30,15 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.get('/api/meta', (req, res) => {
   res.json({
     rules: CARD_RULES,
+    miniGames: MINI_GAMES,
+    kingChallenges: KING_CHALLENGES,
     miniGameCount: MINI_GAMES.length,
     kingChallengeCount: KING_CHALLENGES.length
   });
+});
+
+app.get('/api/quick-deck', (req, res) => {
+  res.json({ deck: createShuffledDeck() });
 });
 
 app.get('/api/werewolf/meta', (req, res) => {
